@@ -1,4 +1,8 @@
-# Steam Game Recommendation Web App
+# Đồ án phân tích độ phổ biến của game Steam
+
+Xem [tài liệu giải thích code và luồng thuyết trình](report/HUONG_DAN_CODE.md), [hướng dẫn chạy đồ án](report/README_Steam_Analysis.md) và [notebook CRISP-DM](notebooks/04-steam-analysis.ipynb). Chạy từ thư mục gốc bằng `python -m steam_analysis.pipeline` sau khi cài `requirements-analysis.txt`.
+
+# Hướng dẫn cũ của Steam Game Recommendation Web App
 
 ## Phiên Bản Tiếng Việt
 
