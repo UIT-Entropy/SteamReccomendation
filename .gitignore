@@ -21,3 +21,7 @@ steam-game-web/backend/data/
 
 # Generated analysis results
 outputs/steam_analysis/
+
+# Local collection cache and intermediate tables
+data/research/
+data/final/

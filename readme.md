@@ -2,6 +2,12 @@
 
 Xem [tài liệu giải thích code và luồng thuyết trình](report/HUONG_DAN_CODE.md), [hướng dẫn chạy đồ án](report/README_Steam_Analysis.md) và [notebook CRISP-DM](notebooks/04-steam-analysis.ipynb). Chạy từ thư mục gốc bằng `python -m steam_analysis.pipeline` sau khi cài `requirements-analysis.txt`.
 
+## Thu thập dữ liệu Steam
+
+[Mã nguồn crawler](notebooks/01_Data_collection/research_pipeline.py) · [Hướng dẫn chạy và tiếp tục từ cache](notebooks/01_Data_collection/RESEARCH_PIPELINE.md) · [Bộ kiểm thử](notebooks/01_Data_collection/tests)
+
+Chạy `python notebooks/01_Data_collection/main.py --help` để xem các bước thu thập từ SteamSpy và Steam Store. [reviewer_playtime.py](notebooks/01_Data_collection/reviewer_playtime.py) bổ sung thời gian chơi của người viết đánh giá từ Steam User Reviews. [export_single_dataset.py](notebooks/01_Data_collection/export_single_dataset.py) với `--mode submission` xuất 31 cột theo định dạng [Data.csv](data/Data.csv). Có thể dùng ngay bản 20.415 game đã chốt để chạy phân tích. Lần thu thập mới có thể cho số liệu khác.
+
 # Hướng dẫn cũ của Steam Game Recommendation Web App
 
 ## Phiên Bản Tiếng Việt
@@ -63,7 +69,7 @@ python -m pip install -r requirement.txt
 #### Bước 4.1: Crawl Raw Data
 
 ```powershell
-python notebooks/01_Data_collection/main.py
+python notebooks/01_Data_collection/legacy_main.py
 ```
 
 Output:
@@ -181,7 +187,7 @@ Nếu repo đã có sẵn `data/raw/SteamGames.csv` và `data/processed/SteamGam
 Nếu muốn chạy lại toàn bộ pipeline:
 
 ```powershell
-python notebooks/01_Data_collection/main.py
+python notebooks/01_Data_collection/legacy_main.py
 ```
 
 Sau đó chạy lần lượt:
@@ -382,7 +388,7 @@ python -m pip install -r requirement.txt
 #### Step 4.1: Crawl Raw Data
 
 ```powershell
-python notebooks/01_Data_collection/main.py
+python notebooks/01_Data_collection/legacy_main.py
 ```
 
 Output:
@@ -516,7 +522,7 @@ If the repository already includes `data/raw/SteamGames.csv` and `data/processed
 To rerun the full pipeline:
 
 ```powershell
-python notebooks/01_Data_collection/main.py
+python notebooks/01_Data_collection/legacy_main.py
 ```
 
 Then run these notebooks in order:

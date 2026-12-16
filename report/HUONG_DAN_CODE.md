@@ -216,11 +216,13 @@ Các ước lượng khi đổi đầu vào mô tả phản hồi của mô hìn
 
 [Notebook 04](../notebooks/04-steam-analysis.ipynb) đọc `Data.csv`, hiển thị thống kê mô tả, gọi `run` và mở kết quả. `show_table(name, n=12)` đọc CSV kết quả và hiển thị tối đa `n` dòng. `show_figure(name)` mở PNG cùng tên. Cell cuối đọc metrics, lấy tên mô hình có macro-F1 validation cao nhất rồi minh họa dự đoán đúng và sai.
 
-Thư mục `notebooks/01_Data_collection/` là luồng crawler cũ theo schema raw. Notebook 02 và 03 dùng cho luồng raw cũ. Đồ án hiện chạy từ `data/Data.csv` đã chốt. Khi trình bày nguồn, phân biệt cách chuẩn bị bộ dữ liệu đã nộp với các script thu thập thử nghiệm còn trong repo.
+[Hướng dẫn thu thập dữ liệu](../notebooks/01_Data_collection/RESEARCH_PIPELINE.md) mô tả cách chạy `main.py`. File này gọi `research_pipeline.main()`. Tham số `--stage` chọn từng bước thu thập, `--run-dir` chọn thư mục lưu cache để có thể chạy tiếp. `reviewer_playtime.py` lấy thời gian chơi của người đánh giá. `finalize_dataset.py` tổng hợp dữ liệu và `export_single_dataset.py` gọi `single_frame(core, observed, mode="submission")` để chọn và đổi tên cột cho bản nộp. Phần phân tích đọc trực tiếp `data/Data.csv`.
+
+Bảng dưới mô tả crawler cũ dùng cùng notebook 02 và 03.
 
 | File của luồng cũ | Vai trò và tham số chính |
 |---|---|
-| `main.py`, `Config.py`, `path_utils.py` | `main()` lấy đường dẫn, tạo `Config(pages=600, per_page=50)` và gọi crawler. Config còn có mã vùng, ngôn ngữ, thời gian chờ, timeout và số lần thử. Các hàm đường dẫn nhận thư mục bắt đầu để tìm gốc repo và nơi lưu raw/processed. |
+| `legacy_main.py`, `Config.py`, `path_utils.py` | `main()` lấy đường dẫn, tạo `Config(pages=600, per_page=50)` và gọi crawler. Config còn có mã vùng, ngôn ngữ, thời gian chờ, timeout và số lần thử. Các hàm đường dẫn nhận thư mục bắt đầu để tìm gốc repo và nơi lưu raw/processed. |
 | `Crawler.py`, `Client.py`, `AgeGate.py` | `SteamCrawler(http, cfg, CSVpath)` điều phối lấy danh sách, bỏ AppID đã lưu, lấy chi tiết và ghi từng dòng. `Client(cfg).get(url, params=None)` quản lý HTTP theo cấu hình. `SteamAgeGate(session, headers, timeout_seconds, prompt=input)` xử lý bước xác nhận độ tuổi theo yêu cầu của Steam. |
 | `Search.py`, `appDetails.py`, `Extractor.py` | `SearchService(http)` đọc AppID từ HTML theo giới hạn. `AppDetails(http, cfg).fetch(appid)` lấy metadata. `Extract(appid, d)` chuyển metadata thành một dòng. |
 | `tagParser.py`, `SystemParser.py`, `ReviewParser.py`, `htmlCleaner.py` | `ParseTag(html)` và `ParseSysReq(html)` đọc thông tin từ HTML. `ParseReview(http, appid)` lấy tóm tắt review. `Cleaner(html)` làm sạch chuỗi HTML. |
